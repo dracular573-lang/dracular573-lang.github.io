@@ -40,13 +40,26 @@
 
 </body>
 </html>
-    <button onclick="alert('My website is working!')">
-        Click Me
-    </button>
 
-    <!-- Paste the calculator code here -->
+<h2>My Calculator</h2>
 
-</body>
-</html>
+<input type="number" id="num1" placeholder="First number">
+
+<input type="number" id="num2" placeholder="Second number">
+
+<button onclick="calculate()">Add Numbers</button>
+
+<h3 id="result">Result: </h3>
+
+<script>
+function calculate() {
+    let a = Number(document.getElementById("num1").value);
+    let b = Number(document.getElementById("num2").value);
+
+    document.getElementById("result").innerText =
+        "Result: " + (a + b);
+}
+</script>
+
 
 
