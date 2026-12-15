@@ -4,41 +4,61 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dracular's Website</title>
-
+<title>Browser Security Demo</title>
 <style>
 body {
-    background: #101827;
-    color: white;
-    font-family: Arial, sans-serif;
-    text-align: center;
-    padding: 60px 20px;
+  background: #101827;
+  color: white;
+  font-family: Arial, sans-serif;
+  padding: 20px;
 }
-
-h1 {
-    color: #38bdf8;
+.container {
+  max-width: 600px;
+  margin: auto;
 }
-
-button {
-    background: #38bdf8;
-    color: #101827;
-    padding: 14px 25px;
-    border: none;
-    border-radius: 8px;
-    font-size: 16px;
+h1 { color: #45d6a5; }
+.card {
+  background: #1d293b;
+  padding: 20px;
+  margin: 15px 0;
+  border-radius: 12px;
 }
+.value { color: #45d6a5; }
 </style>
 </head>
-
 <body>
+<div class="container">
+<h1>Browser Security Demo</h1>
+<p>Learn what information your browser shares.</p>
 
-<h1>Welcome to My Website!</h1>
+<div class="card">
+<h3>Browser Information</h3>
+<p>Browser: <span class="value" id="browser"></span></p>
+<p>Language: <span class="value" id="language"></span></p>
+<p>Screen: <span class="value" id="screen"></span></p>
+<p>Time Zone: <span class="value" id="timezone"></span></p>
+</div>
 
-<p>This is my first website, built with HTML, CSS and JavaScript.</p>
+<div class="card">
+<h3>Privacy Protection</h3>
+<p>This demonstration does not access private messages,
+photos, camera or microphone.</p>
+</div>
+</div>
 
-<button onclick="alert('My website is working!')">
-Click Me
-</button>
+<script>
+document.getElementById("browser").textContent =
+navigator.userAgent;
 
+document.getElementById("language").textContent =
+navigator.language;
+
+document.getElementById("screen").textContent =
+screen.width + " x " + screen.height;
+
+document.getElementById("timezone").textContent =
+Intl.DateTimeFormat().resolvedOptions().timeZone;
+</script>
 </body>
 </html>
+
