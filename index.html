@@ -209,12 +209,43 @@ function calculate() {
 <p id="browser">Checking browser...</p>
 <p id="platform">Checking platform...</p>
 
+<h2>GPS Location Test</h2>
+
+<button onclick="getLocation()">
+  Detect My Location
+</button>
+
+<p id="location">Location not requested.</p>
+
 <script>
   document.getElementById("browser").textContent =
     "Browser: " + navigator.userAgent;
 
   document.getElementById("platform").textContent =
     "Platform: " + navigator.platform;
+    
+function getLocation() {
+  const output = document.getElementById("location");
+
+  if (!navigator.geolocation) {
+    output.textContent = "Location not supported.";
+    return;
+  }
+
+  output.textContent = "Requesting permission...";
+
+  navigator.geolocation.getCurrentPosition(
+    function(position) {
+      output.textContent =
+        "Latitude: " + position.coords.latitude +
+        " | Longitude: " + position.coords.longitude;
+    },
+    function(error) {
+      output.textContent = "Location denied or unavailable.";
+    }
+  );
+}
+
 </script>
 
 
