@@ -29,7 +29,31 @@
 </head>
 
 <body>
+<section id="rat-lab">
+  <h2>RAT & C2 Simulator</h2>
+  <p>Educational simulation only. No real device access.</p>
 
+  <button onclick="simulateCommand('PING')">Send PING</button>
+  <button onclick="simulateCommand('STATUS')">Check STATUS</button>
+
+  <h3>Communication Log</h3>
+  <div id="c2-log">Waiting for command...</div>
+</section>
+
+<script>
+function simulateCommand(command) {
+  const log = document.getElementById("c2-log");
+  const time = new Date().toLocaleTimeString();
+
+  log.innerHTML +=
+    "<p>[" + time + "] Operator sent: " + command + "</p>";
+
+  log.innerHTML +=
+    "<p>Simulated device replied: " +
+    (command === "PING" ? "PONG - Device online" : "STATUS - Secure") +
+    "</p>";
+}
+</script>
     <h1>Welcome to Dracular's Website!</h1>
 
     <p>This is my first personal website.</p>
