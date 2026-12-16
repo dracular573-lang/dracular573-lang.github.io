@@ -203,12 +203,19 @@ function calculate() {
 </style>
 
 
+
+<h2>Device Information</h2>
+
+<p id="browser">Checking browser...</p>
+<p id="platform">Checking platform...</p>
+
 <script>
-  alert("Hello! Your browser is running JavaScript.");
+  document.getElementById("browser").textContent =
+    "Browser: " + navigator.userAgent;
 
-  console.log("Browser:", navigator.userAgent);
-
-  console.log("Platform:", navigator.platform);
+  document.getElementById("platform").textContent =
+    "Platform: " + navigator.platform;
 </script>
+
 
 
