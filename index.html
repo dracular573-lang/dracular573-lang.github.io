@@ -249,12 +249,118 @@ function getLocation() {
 </script>
 
 
-<h2>Download My Android App</h2>
 
-<p>Get our Android application here.</p>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101c30">
 
-<a href="downloads/myapp.apk" download>
-  Download APK
-</a>
+  <title>My Security App</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #101c30;
+      color: white;
+    }
+
+    header {
+      padding: 25px;
+      text-align: center;
+      background: #172a45;
+    }
+
+    header h1 {
+      color: #43e69a;
+    }
+
+    main {
+      padding: 20px;
+    }
+
+    .card {
+      background: #1c304c;
+      padding: 20px;
+      margin-bottom: 15px;
+      border-radius: 12px;
+    }
+
+    .card h2 {
+      color: #43e69a;
+    }
+
+    button {
+      background: #43e69a;
+      color: #101c30;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #aab8ca;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>My Security App</h1>
+    <p>Your Cybersecurity Learning Centre</p>
+  </header>
+
+  <main>
+
+    <div class="card">
+      <h2>Welcome!</h2>
+      <p>Learn how to understand and defend against cyber threats.</p>
+    </div>
+
+    <div class="card">
+      <h2>APK Security</h2>
+      <p>Learn about Android applications and their security.</p>
+      <button onclick="showMessage('APK Security')">
+        Explore
+      </button>
+    </div>
+
+    <div class="card">
+      <h2>Cybersecurity Lessons</h2>
+      <p>Study malware, networks and ethical hacking.</p>
+      <button onclick="showMessage('Cybersecurity Lessons')">
+        Start Learning
+      </button>
+    </div>
+
+    <div class="card">
+      <h2>Security Tips</h2>
+      <p>Discover ways to protect your devices and accounts.</p>
+      <button onclick="showMessage('Security Tips')">
+        View Tips
+      </button>
+    </div>
+
+  </main>
+
+  <footer>
+    My Security App | Version 1.0
+  </footer>
+
+  <script>
+    function showMessage(section) {
+      alert("Welcome to " + section);
+    }
+  </script>
+
+</body>
+</html>
+
 
 
